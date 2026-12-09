@@ -1,0 +1,83 @@
+{
+  "thue_tro": [
+    {
+      "id": "RENT_01",
+      "name": "Thông tin các bên & Mô tả phòng/nhà thuê",
+      "keywords": ["bên cho thuê", "bên thuê", "địa chỉ", "diện tích", "phòng"],
+      "legal_ref": "Khoản 1 Điều 163 Luật Nhà ở 2023",
+      "severity_if_missing": "Cần thương lượng"
+    },
+    {
+      "id": "RENT_02",
+      "name": "Giá thuê, thời hạn & phương thức thanh toán",
+      "keywords": ["giá thuê", "tiền thuê", "thanh toán", "thời hạn thuê"],
+      "legal_ref": "Khoản 1 Điều 163, Điều 170 Luật Nhà ở 2023",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "RENT_03",
+      "name": "Điều khoản tiền đặt cọc & điều kiện hoàn trả cọc",
+      "keywords": ["đặt cọc", "tiền cọc", "hoàn trả cọc", "trả cọc"],
+      "legal_ref": "Điều 328 BLDS 2015",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "RENT_04",
+      "name": "Đơn giá điện, nước và chi phí dịch vụ phụ",
+      "keywords": ["tiền điện", "tiền nước", "điện nước", "dịch vụ", "rác", "wifi"],
+      "legal_ref": "Điều 163 Luật Nhà ở 2023; Điều 473 BLDS 2015",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "RENT_05",
+      "name": "Điều kiện đơn phương chấm dứt & thời gian báo trước",
+      "keywords": ["chấm dứt", "báo trước", "30 ngày", "trả phòng"],
+      "legal_ref": "Điều 172 Luật Nhà ở 2023",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "RENT_06",
+      "name": "Trách nhiệm sửa chữa hư hỏng & hao mòn tự nhiên",
+      "keywords": ["sửa chữa", "hư hỏng", "bảo quản", "hao mòn"],
+      "legal_ref": "Điều 477, Điều 479 BLDS 2015",
+      "severity_if_missing": "Cần thương lượng"
+    }
+  ],
+  "lao_dong": [
+    {
+      "id": "LAB_01",
+      "name": "Công việc, địa điểm & thời hạn hợp đồng",
+      "keywords": ["công việc", "địa điểm làm việc", "thời hạn hợp đồng"],
+      "legal_ref": "Khoản 1 Điều 21 BLLĐ 2019",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "LAB_02",
+      "name": "Mức lương, thời hạn trả lương & bảng kê lương",
+      "keywords": ["mức lương", "tiền lương", "trả lương", "ngày trả lương"],
+      "legal_ref": "Điều 21, Điều 94, Điều 95 BLLĐ 2019",
+      "severity_if_missing": "Rủi ro cao"
+    },
+    {
+      "id": "LAB_03",
+      "name": "Thời gian và mức lương thử việc (nếu có thử việc)",
+      "keywords": ["thử việc", "85%", "60 ngày", "30 ngày"],
+      "legal_ref": "Điều 24, Điều 25, Điều 26 BLLĐ 2019",
+      "severity_if_missing": "Cần thương lượng"
+    },
+    {
+      "id": "LAB_04",
+      "name": "Thời giờ làm việc, nghỉ ngơi (part-time / full-time)",
+      "keywords": ["thời giờ làm việc", "ca làm", "nghỉ ngơi", "không trọn thời gian"],
+      "legal_ref": "Điều 21, Điều 32 BLLĐ 2019",
+      "severity_if_missing": "Cần thương lượng"
+    },
+    {
+      "id": "LAB_05",
+      "name": "Quyền đơn phương chấm dứt & thời gian báo trước",
+      "keywords": ["đơn phương chấm dứt", "báo trước", "nghỉ việc"],
+      "legal_ref": "Điều 35 BLLĐ 2019",
+      "severity_if_missing": "Rủi ro cao"
+    }
+  ]
+}
