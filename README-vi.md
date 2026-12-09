@@ -45,9 +45,9 @@ _Hệ thống rà soát rủi ro Hợp đồng Thuê trọ và Lao động cho S
 
 1. **OCR Confidence Gate:** Tự động chặn ảnh chụp hợp đồng mờ/nhiễu dưới ngưỡng $\tau_{\text{ocr}}$ và yêu cầu chụp lại thay vì đoán nội dung.
 2. **Structure-Aware Legal Chunking:** Phân mảnh 3 văn bản luật cốt lõi (*Luật Nhà ở 2023*, *BLDS 2015*, *BLLĐ 2019*) đúng theo cây **Điều → Khoản → Điểm** kèm metadata trích dẫn chính xác.
-3. **Corrective RAG + Retrieval Abstention Gate:** Kết hợp Hybrid Search (BM25 + `BGE-M3`), Reranking (`bge-reranker-v2-m3`), Relevance Grader (tự viết lại truy vấn nếu độ liên quan thấp) và từ chối kết luận khi không đủ căn cứ pháp lý (dưới ngưỡng $\tau_{\text{ret}}$).
+3. **Cross-Reference Multi-Hop Corrective RAG + Retrieval Abstention Gate:** Kết hợp Hybrid Search (BM25 + `BGE-M3`), Cross-Encoder Reranking (`bge-reranker-v2-m3`), Relevance Grader (tự viết lại truy vấn nếu độ liên quan thấp), **Bộ giải dẫn chiếu chéo Multi-Hop** (tự động truy hồi điều luật được dẫn chiếu như *Điều 170* từ *Điều 172*) và từ chối kết luận khi dưới ngưỡng hiệu chỉnh $\tau_{\text{ret}}$.
 4. **Kiểm toán Điều khoản & Kiểm tra Thiếu mục:** Xuất JSON phân mức rủi ro (`An toàn` / `Cần thương lượng` / `Rủi ro cao`), kiểm chứng trích dẫn nguyên văn và cảnh báo các điều khoản bắt buộc bị thiếu (cọc, báo trước, giá điện/nước, thử việc).
-5. **Đánh giá 7 nhóm kịch bản trước Production:** So sánh Ablation giữa *Naive RAG* và *Corrective RAG + Abstention Gate* về chất lượng truy hồi, ảo giác trích dẫn, từ chối ngoài phạm vi, chống prompt injection, độ trễ và chi phí.
+5. **Đánh giá 7 nhóm kịch bản & Ablation 4 tầng:** Hiệu chỉnh ngưỡng $\tau_{\text{ocr}}, \tau_{\text{ret}}$ (Precision–Recall sweep) và so sánh *No-RAG → Naive RAG → Hybrid+Rerank → Full LeaseGuard* trên 3 LLM FPT Cloud (`Llama-3.3-70B`, `Qwen3-32B`, `gemma-3-27b-it`).
 
 > **Tài liệu đầy đủ:** Xem **[Báo cáo Thiết kế Dự án (PDR)](./docs/project-overview-pdr.md)** và **[Kiến trúc Hệ thống](./docs/system-architecture.md)**.
 

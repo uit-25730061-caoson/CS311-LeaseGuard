@@ -45,9 +45,9 @@ _Corrective RAG & Dual Abstention Gate for Vietnamese Rental and Student Labor C
 
 1. **OCR Confidence Gate:** Blocks blurry/noisy contract scans below `OCR_CONFIDENCE_THRESHOLD` ($\tau_{\text{ocr}}$) and requests a clearer capture.
 2. **Structure-Aware Legal Indexing:** Chunks Vietnamese statutes (*Luật Nhà ở 2023*, *BLDS 2015*, *BLLĐ 2019*) strictly by **Điều → Khoản → Điểm** with exact citation metadata.
-3. **Corrective RAG + Retrieval Abstention Gate:** Combines Hybrid Search (BM25 + `BGE-M3`) and Reranking (`bge-reranker-v2-m3`) with a Relevance Grader (query rewrite on low relevance) and abstains when evidence falls below $\tau_{\text{ret}}$.
+3. **Cross-Reference Multi-Hop Corrective RAG + Retrieval Abstention Gate:** Combines Hybrid Search (BM25 + `BGE-M3`), Cross-Encoder Reranking (`bge-reranker-v2-m3`), a Relevance Grader (query rewrite on low relevance), a **Cross-Reference Multi-Hop Resolver** (automatically fetching referenced articles such as *Điều 170* from *Điều 172*), and abstains when evidence falls below calibrated $\tau_{\text{ret}}$.
 4. **Clause Auditing & Missing-Clause Check:** Outputs structured JSON risk labels (`Safe` / `Negotiate` / `High Risk`), verbatim legal citations verified against retrieved chunks, and flags missing mandatory clauses.
-5. **7-Suite Pre-Production Evaluation:** Benchmarks Naive RAG vs. Corrective RAG + Abstention Gate across retrieval quality, citation hallucination, out-of-scope abstention, prompt injection, latency, and cost.
+5. **7-Suite Pre-Production Evaluation & 4-Tier Ablation:** Runs Threshold Calibration ($\tau_{\text{ocr}}, \tau_{\text{ret}}$) and benchmarks *No-RAG → Naive RAG → Hybrid+Rerank → Full LeaseGuard* across 3 FPT Cloud LLMs (`Llama-3.3-70B`, `Qwen3-32B`, `gemma-3-27b-it`).
 
 > **Full Design & Architecture:** See **[Project Design Report (PDR)](./docs/project-overview-pdr.md)** and **[System Architecture](./docs/system-architecture.md)**.
 
